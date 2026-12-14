@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이현재 · Service Planner · Platform &amp; Backoffice PM</title>
+<style>
+  :root {
+    --ink: #1a1d21;
+    --muted: #5c6670;
+    --line: #e3e7ec;
+    --accent: #1f4e9c;
+    --accent-soft: #eef3fb;
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --highlight: #b3261e;
+    --highlight-soft: #fdeceb;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic",
+                 "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  .page {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 40px 40px 32px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 34px;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+
+  .hero .role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .hero .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .hero .contact a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero .contact a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .hero .tagline {
+    font-size: 15.5px;
+    color: var(--ink);
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 0;
+  }
+
+  /* ---------- Section ---------- */
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 40px;
+    margin-bottom: 24px;
+  }
+
+  h2.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  /* ---------- Executive Summary ---------- */
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .summary-list li {
+    padding-left: 18px;
+    position: relative;
+    color: var(--ink);
+  }
+
+  .summary-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .summary-list strong {
+    font-weight: 700;
+  }
+
+  /* ---------- Company ---------- */
+  .company {
+    margin-bottom: 8px;
+  }
+
+  .company-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px 0 6px;
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+  }
+
+  .company:first-of-type .company-head {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .company-head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .company-head .meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .company-desc {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 22px;
+  }
+
+  /* ---------- Project ---------- */
+  .project {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    background: #fcfdfe;
+  }
+
+  .project:last-child { margin-bottom: 0; }
+
+  .project.highlight {
+    border-color: #f3c9c5;
+    background: linear-gradient(180deg, #fffafa 0%, #fff 60%);
+  }
+
+  .project-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .project-head h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    flex: 1 1 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--highlight-soft);
+    color: var(--highlight);
+    white-space: nowrap;
+  }
+
+  .project .period {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .block-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+    margin: 16px 0 6px;
+  }
+
+  .block-label:first-of-type { margin-top: 4px; }
+
+  .project p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .project ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .project ul li {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .project ul li::marker { color: var(--accent); }
+
+  .note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    background: #f2f4f7;
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 36px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .page { padding: 24px 14px 60px; }
+    header.hero, section { padding: 24px 20px; }
+    .hero h1 { font-size: 27px; }
+    .project { padding: 18px 16px; }
+    h2.section-title { font-size: 18px; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { background: #fff; font-size: 11.5px; }
+    .page { max-width: none; padding: 0; }
+    header.hero, section {
+      border: none;
+      border-radius: 0;
+      padding: 0 0 14px;
+      margin-bottom: 18px;
+    }
+    .project { break-inside: avoid; }
+    .badge { border: 1px solid var(--highlight); background: #fff; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HEADER ================= -->
+  <header class="hero">
+    <h1>이현재 <span style="font-weight:600;font-size:20px;color:var(--muted);">HyunJae Lee</span></h1>
+    <div class="role">Service Planner · Platform &amp; Backoffice PM</div>
+    <div class="contact">
+      <span>✉ <a href="mailto:october1129@naver.com">october1129@naver.com</a></span>
+      <span>☎ <a href="tel:01029486029">010-2948-6029</a></span>
+    </div>
+    <p class="tagline">
+      대규모 이커머스 환경에서 백오피스·파트너오피스·모바일 현장앱과 외부 API 연동을 중심으로
+      운영 효율화와 시스템 정합성을 이끈 플랫폼 PM입니다.
+    </p>
+  </header>
+
+  <!-- ================= EXECUTIVE SUMMARY ================= -->
+  <section>
+    <h2 class="section-title">핵심 요약 (Executive Summary)</h2>
+    <ul class="summary-list">
+      <li><strong>총 경력:</strong> 약 8년 (2018.12 ~ 현재) | 숭실대학교 행정학·경제학 복수전공 학사</li>
+      <li><strong>보유 기술:</strong> SQL(MS-SQL) · Python(requests) · Swagger · Postman · JIRA · Confluence · Axure</li>
+      <li><strong>SSG.COM (2022.06 ~ 현재):</strong> 신세계백화점몰(S몰) 모바일 백오피스(mBOS)·파트너오피스(PO)·2C 알림톡 통합 구축, POG 피킹 시스템(언론 보도 대표 사례), 자동화 물류센터(WMS-WCS) 설비 연동 및 합포장 고도화, SQL·Python 기반 데이터 검증·QA 자동화</li>
+      <li><strong>큐익스프레스·지오시스 (2018.12 ~ 2022.05):</strong> 대만 패밀리마트 편의점 수령 Front 지도 UX 론칭, 다국어 Multi-Tracking 개편, 글로벌 6개국 운송사·고객사 API 통합, 스마트 AI 운송장 사전 발번, 월 단위 배송비 자동 정산 어드민 및 IT Helpdesk 전담</li>
+    </ul>
+  </section>
+
+  <!-- ================= SSG.COM ================= -->
+  <section>
+    <h2 class="section-title">㈜에스에스지닷컴 (SSG.COM)</h2>
+    <div class="company">
+      <div class="company-head">
+        <h3>물류플랫폼기획팀</h3>
+        <span class="meta">2022.06 ~ 재직 중</span>
+      </div>
+      <p class="company-desc">
+        이커머스·백화점 서비스의 백오피스(WMS/PO)·모바일 현장앱(mBOS·mPDO·mDPO)·자동화 설비(WCS)
+        연동 기획 및 운영을 담당했습니다. QA 직무가 아닌 서비스 기획자로서 SQL·Python을 직접 활용해
+        기획 가설 검증과 반복 테스트 자동화를 수행했습니다.
+      </p>
+
+      <!-- 1 -->
+      <article class="project">
+        <div class="project-head">
+          <h4>1. 신세계백화점몰(S몰) 모바일 백오피스(mBOS) · 파트너오피스(PO) · 주문/알림톡 통합 구축</h4>
+        </div>
+        <div class="period">2026.07 ~ 2026.12</div>
+
+        <span class="block-label">문제사항</span>
+        <p>법인 분할에 따른 백화점몰(S몰) 신규 구축 과정에서 출고·회수·모바일 백오피스(mBOS)·파트너오피스(PO)·제휴 Hub EAPI·알림톡 전 영역의 정책 정합성 검증이 필요했습니다. 특히 부분 분할 출고 이후 전체/부분 취소 시 취소 실적이 연동되지 않아 상태 부정합 및 오출고 위험이 존재했습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>매장·협력사 실무자가 사용하는 mBOS 모바일 앱과 파트너오피스 화면 정책, API 연동 규격, 2C 알림톡 발송 조건을 일원화해 오픈 초기 상태 부정합과 오안내를 사전 차단했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li><strong>mBOS(모바일 백오피스) 기획:</strong> 매장 픽업 주문/수령 확인, 피킹 조회, 퀵/당일배송 불가 등록, 촬영 상품 및 취소/회수 확인 매장 인계 등 모바일 현장 메뉴 정책 설계</li>
+          <li><strong>파트너오피스(PO) 및 출고·회수 정책:</strong> 매장 직배·패킹·운송장 분할, 반품 거부/PP 회수 입고, 일·월 마감 현황, 휴무일 API 및 퀵배송 운영 계획 정립</li>
+          <li><strong>예외 상태 동기화 및 알림톡 검증:</strong> 부분 분할 출고 후 취소 연동 예외 규칙과 피킹 혼재 박스 순번 분리 기준을 보완하고, 출발·결품·회수 등 2C 전용 알림톡 발송 조건 통합 검증</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>2026년 12월 1일 대고객 오픈 완료(5개월 통합 검증 및 20여 명 규모 유관 부서 협업)</li>
+          <li>mBOS·백화점 회수·알림톡·제휴 Hub EAPI 전 영역 누적 단위 테스트 98.6% PASS 달성</li>
+        </ul>
+      </article>
+
+      <!-- 2 -->
+      <article class="project highlight">
+        <div class="project-head">
+          <h4>2. 이마트 점포 POG(Planogram) 피킹 내비게이션 시스템 기획 및 효과 검증</h4>
+          <span class="badge">HIGHLIGHT</span>
+        </div>
+        <div class="period">2022.10 ~ 2024.05</div>
+
+        <span class="block-label">문제사항</span>
+        <p>전국 이마트 PP센터의 매대 구조가 상이해 비숙련 피커가 상품명·사진만 보고 진열대를 탐색하면서 탐색 시간 편차와 피킹 병목이 발생했습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>매장 도면·곤돌라·상품 위치 정보를 데이터로 구조화하고 모바일 피킹 앱(mPDO)에 직관적 내비게이션 화면을 연결해 누구나 최적 경로로 피킹할 수 있도록 표준화했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li>이마트 본사 일일 수신 POG Raw 데이터(5만 행 이상)를 SQL로 구조화해 점포·매대·상품별 좌표 체계 및 POG 기본 이미지 매핑 기준 정의</li>
+          <li>BO/PDO(매장 도면 조회, 곤돌라 정보 관리, 피킹 순서 설정, 예외 상품 관리·엑셀 업로드) 및 mPDO 모바일 앱(현재/동일 매대 색상 구분 UI, 디지털 맵 호출, 다음 피킹 상품 미리보기) 기획</li>
+          <li>월계점·금정점·가든5점 등 현장 조사 및 점포 특성별 1·2차 순차 배포, Before/After 생산성 검증</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>POG 내비게이션 4.0 도입 후 상품당 처리 시간 20% 단축, 인당 처리 건수 20% 증가 <em>(한국경제 2024.05.14 이마트 PP센터 고도화 대표 사례 보도)</em></li>
+          <li>가든5점 실측 데이터(1,000건 기준) 검증에서 피크 시간대인 10시(-15.0%) 및 11시(주문량 +31.9% 증가에도 -12.5%) 패킹 소요 시간 단축 입증</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article class="project highlight">
+        <div class="project-head">
+          <h4>3. 백화점 자동화센터(N4 오포) 합포장·상태전이 표준화 및 설비 연동</h4>
+          <span class="badge">HIGHLIGHT</span>
+        </div>
+        <div class="period">2024.01 ~ 2026.10</div>
+
+        <span class="block-label">문제사항</span>
+        <p>수동 출고(구로)와 자동화 출고(오포 N4) 병행으로 출고주체 오매핑 리스크가 있었고, 작업자 개입이 제한된 자동화센터에서 부분취소·분할배송·출하 후 취소 시 주문 시스템과 WMS/WCS 간 상태 불일치 및 리젝트가 반복되었습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>자동화 설비(오토라벨러·자동봉함기·DAS)와 WMS 간 상태 전이를 표준화하고 예외 상황에서도 현장 동선을 멈추지 않는 제어·복구 체계를 구축했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li>출고주체별 택배사 매핑 분리(오포=대한통운, 구로=한진택배) 및 DAS 셀 할당(1셀 N오더·만재 리젝트), 리젝트 정책 13종 세부 정의</li>
+          <li>복품/단품 포장 프로세스(스캔→분류→합포장→검수), MDPS 작업 결과 수신·재고 동기화 수신 API, PDA 출하지시 잔류 데이터 정리 기준 수립</li>
+          <li>강제 상태 변경 어드민, 설비 통과 이력 조회, 출하 후 취소 감지 텔레그램 체커 구축 및 Python 다중 파라미터 API 일괄 호출 QA 자동화 스크립트 제작</li>
+          <li>오포 N4 저온 전국 택배(스타배송) 분기 프로세스(2026.03 오픈): 냉동+전국 택배 조건별 스티로폼 라인 자동 분기 및 운송장 대역 변경 로직 설계</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>출고주체 오매핑 사고 초기 월 30건 → 0건(건당 후속 처리 3일 → 2시간 단축), 설비 연동 QA 소요 시간 3일 → 4시간 단축</li>
+          <li>동일 10,000건 실운영 기준 패킹 경과 시간 9시간 37분 → 7시간 20분(23.8% 단축), 시간당 처리량 약 1,040건 → 약 1,363건(31% 증가), SINGLE 연속 처리 간격 중앙값 5~6초 유지</li>
+          <li>월평균 약 39.1만 박스(13개월 누적 469만 박스) 규모 자동화센터 안정화 및 저온 전국 택배 자동 분기 성공률 98%(수동 0건, 일 약 200박스) 달성</li>
+        </ul>
+      </article>
+
+      <!-- 4 -->
+      <article class="project">
+        <div class="project-head">
+          <h4>4. 현장 운영 고도화·모바일 앱(mPDO/mDPO) 보안 및 재고·자산·배송 관리 개선 과제</h4>
+        </div>
+        <div class="period">2022.06 ~ 2026.05</div>
+
+        <span class="block-label">문제사항</span>
+        <p>재고이동(대출입/이관/반출/폐기), 보냉가방 자산 수불/환불, 신규 배송(장바구니/쓱투나잇), 중량 기반 박스 추천의 이형물 한계, 현장 앱 개인정보 노출 및 배송 실패 폐기 손실 등 다양한 운영 예외 과제가 존재했습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>팀 내 핵심 개선 과제에 참여해 유형별 표준 정책, 모바일 앱 화면, 보안(ISMS-P) 및 데이터 기반 이상 탐지·보정 기준을 정립했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li><strong>재고이동 &amp; 자산 수불:</strong> 대출입·이관·반출·폐기 기준 및 PDA 지시이동 정리, 보냉가방 보유 수량 조회 API·수불 보정·증빙 사진 기록 및 환불 누락 이슈 개선</li>
+          <li><strong>신규 배송 &amp; 박스 추천:</strong> 장바구니 배송 mDPO 화면·팝업 및 쓱투나잇 정산 기준 정리, 3D 체적(90° 회전·완충재) 기반 박스 추천 공통화 및 부자재 투입 기준 기획</li>
+          <li><strong>모바일 앱 UX &amp; ISMS-P 보안:</strong> mPDO/DPO 취소·재고량 팝업 개선, 배송 상태 강제 변경 이력, ISMS-P 고객 주소 마스킹·2차 인증 적용</li>
+          <li><strong>친환경/대응배송 &amp; Python/SQL 대응:</strong> 타포린백 선택·대체 장소 대응배송·알림톡 연동, SQL로 보냉가방 반복 회수 이상치 적발, Python API 스크립트로 CJ 터미널 코드 오매핑 500건 일괄 재조회</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>박스 추천 적중률 70% → 92% 향상, 냉장/냉동 1박스 합포장 비율 20.93% → 22.51%(+1.58%p) 개선</li>
+          <li>친환경 배송 연간 포장비 약 2억 원(비닐 15톤) 절감, 대응배송 폐기 손실 연간 약 2.6억 원 절감 및 부정 회수 재발 방지</li>
+          <li>CJ API 오매핑 500건 재조회 작업 수동 2일 이상 → Python 자동화 30분 단축(오분류 200여 건 신속 재분류)</li>
+        </ul>
+
+        <div class="note">※ 본 항목은 팀원으로 참여해 정책 정의·화면 기획·QA 및 데이터 검증을 수행한 개선 과제들을 포함합니다.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= QXPRESS / QOO10 ================= -->
+  <section>
+    <h2 class="section-title">큐익스프레스(Qxpress) · 지오시스(Qoo10)</h2>
+    <div class="company">
+      <div class="company-head">
+        <h3>플랫폼기획실 (사원 → 대리)</h3>
+        <span class="meta">2018.12 ~ 2022.05</span>
+      </div>
+      <p class="company-desc">
+        한·일·중·대만·미·동남아 6개국 크로스보더 환경에서 글로벌 Front UX(편의점 수령 지도·다국어 트래킹),
+        다국가 운송사/고객사 API 연동, 월 단위 자동 정산 어드민 기획 및 MS-SQL 기반 IT Helpdesk를 전담했습니다.
+      </p>
+
+      <!-- 1 -->
+      <article class="project">
+        <div class="project-head">
+          <h4>1. 대만 패밀리마트 편의점 배송 론칭 및 글로벌 Multi-Tracking Front UX 개편</h4>
+        </div>
+        <div class="period">2019.06 ~ 2022.04</div>
+
+        <span class="block-label">문제사항</span>
+        <p>대만 이커머스 시장 내 편의점 수령 비중이 높으나 자사 서비스가 부재했고, 자가/위탁 구간 혼재로 배송 상태별 책임 주체가 불분명해 클레임이 발생했습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>현지 제휴 편의점 수령 채널과 구글 지도 선택 UX를 론칭하고, 다국어 트래킹 표준화 및 책임 배송사 명시로 고객 편의성과 품질 관리를 강화했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li>대만 법인·패밀리마트 IT·한국/상해 개발팀과 2개월 협의해 운송장 규칙·매장 코드 매핑·반품 프로세스 정립 및 구글 지도 기반 수령지 선택 Front UX 기획</li>
+          <li>배송 상태별 책임 배송사 명시, Multi-Tracking 화면 구축, 5~8개 언어 트래킹 상태값 표준화 및 C2C 배송 만족도·SQM KPI 어드민 개편</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>대만 패밀리마트 편의점 배송 론칭 후 출시 3개월 기준 전년 대비 대만 월간 주문량 +35% 증가</li>
+          <li>책임 주체 명확화로 분실·파손 관련 고객 클레임 빈도 완화</li>
+        </ul>
+      </article>
+
+      <!-- 2 -->
+      <article class="project">
+        <div class="project-head">
+          <h4>2. 다국가 운송사 API 통합·스마트 AI 운송장 사전 발번 및 월 단위 자동 정산 어드민</h4>
+        </div>
+        <div class="period">2019.01 ~ 2022.05</div>
+
+        <span class="block-label">문제사항</span>
+        <p>물류센터 입고 후 운송장 발번으로 셀러 포장이 지연되고 외부 포털 수기 접속 공수가 컸으며, 회계팀의 월별 청구서 수기 작성 부담과 외부 고객사 API 연동 요구가 증가했습니다.</p>
+
+        <span class="block-label">개선 목적</span>
+        <p>다국가 운송사·고객사 API를 자사 백오피스로 통합해 권한 기반 사전 발번과 월 단위 자동 청구·PDF 발송 체계를 구축했습니다.</p>
+
+        <span class="block-label">주요 기획</span>
+        <ul>
+          <li>Pos Laju(MY), JNE(ID), DHLeC(US), SAGAWA(JP), YTO(CN), CJ/우체국(KR) API 스펙 분석 및 연동, 승인 셀러 대상 'Print Smart AI Waybill' 권한·가상 입고·오류 로그 어드민 구축</li>
+          <li>Create/Multi Order API 가이드 정비(Shopify·CROSSMALL 연동), CFS 매니페스트 엑셀 변환 및 실패 시 자동 알림, 평택항·선박 통관 데이터 전송 기획</li>
+          <li>Smartship 국가·센터별 월 단위 배송비 자동 집계 및 PDF 청구서 자동 발행·이메일 발송 어드민 기획, MS-SQL 기반 IT Helpdesk 및 대량 장애 긴급 대응 전담</li>
+        </ul>
+
+        <span class="block-label">주요 성과</span>
+        <ul>
+          <li>판매자 운송장 발번 대기 시간 6시간 → 즉시 단축, 물류센터 외부 포털 수작업 일 평균 1시간 → 10분 단축</li>
+          <li>월 단위 청구서 자동 발행·발송으로 회계팀 수기 정산 공수 절감 및 글로벌 고객사 API 연동 기반 마련</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    © 이현재 · Service Planner · Platform &amp; Backoffice PM
+  </footer>
+
+</div>
+</body>
+</html>
